@@ -3,7 +3,7 @@ OUT_DIR := out
 SOURCES := $(wildcard $(SRC_DIR)/*.md)
 OUTPUTS := $(patsubst $(SRC_DIR)/%.md,$(OUT_DIR)/%.html,$(SOURCES))
 
-.PHONY: all deps check build test clean ci package lint coverage
+.PHONY: all deps check build test clean ci package lint coverage serve
 
 all: test
 
@@ -28,6 +28,9 @@ build: $(OUTPUTS)
 
 test: build ## run the test suite against what was built
 	@npm test --silent
+
+serve: build  ## run the site as a service (settings from the environment)
+	node tools/server.js
 
 clean:
 	rm -rf $(OUT_DIR) coverage *.tgz
