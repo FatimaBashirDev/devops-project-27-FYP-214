@@ -1,0 +1,32 @@
+[33mcommit 12147f9956764c0a30c6da5571adf0382cf8201d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Merge: a15c952 e740fd5
+Author: FatimaBashir <fatihere75@gmail.com>
+Date:   Sun Dec 6 20:23:02 2026 +0500
+
+    Merge pull request #25 from FatimaBashirDev/twelve-factor
+    
+    Twelve factor
+
+[33mcommit e740fd5b61cfe1bdda195f1a1f9f01047ccf96e3[m[33m ([m[1;31morigin/twelve-factor[m[33m, [m[1;32mtwelve-factor[m[33m)[m
+Author: Fatima Bashir <fatihere75@gmail.com>
+Date:   Sun Dec 6 20:20:29 2026 +0500
+
+    Test the service, smoke-test it in CI, move to Node 24
+
+ .github/workflows/ci.yml                                | 13 [32m+++++++++[m[31m----[m
+ "t the service, smoke-test it in CI, move to Node 24\"" | 47 [32m+++++++++++++++++++++++++++++++++++++++++++++++[m
+ test/config.test.js                                     | 18 [32m++++++++++++++++++[m
+ test/server.test.js                                     | 54 [32m++++++++++++++++++++++++++++++++++++++++++++++++++++++[m
+ 4 files changed, 128 insertions(+), 4 deletions(-)
+
+[33mcommit b963edf5735763e4944901fb3f388e633966a417[m
+Author: Fatima Bashir <fatihere75@gmail.com>
+Date:   Sun Dec 6 20:16:04 2026 +0500
+
+    Serve the site, config from the environment
+
+ Makefile        |  5 [32m++++[m[31m-[m
+ package.json    |  5 [32m+++[m[31m--[m
+ tools/config.js | 16 [32m++++++++++++++++[m
+ tools/server.js | 84 [32m++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[m
+ 4 files changed, 107 insertions(+), 3 deletions(-)
