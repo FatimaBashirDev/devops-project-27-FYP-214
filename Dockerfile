@@ -1,4 +1,3 @@
-
 FROM node:24-alpine
 
 WORKDIR /app
@@ -21,4 +20,3 @@ EXPOSE 3000
 USER node
 
 CMD ["node", "tools/server.js"]
-
