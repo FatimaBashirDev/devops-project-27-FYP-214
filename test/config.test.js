@@ -4,8 +4,11 @@ const assert = require('node:assert');
 const { loadConfig } = require('../tools/config');
 
 test('defaults when nothing is set', () => {
-  assert.deepStrictEqual(loadConfig({}),
-    { port: 3000, siteDir: 'out', appEnv: 'development' });
+  assert.deepStrictEqual(loadConfig({}), {
+    port: 3000,
+    siteDir: 'out',
+    appEnv: 'development',
+  });
 });
 
 test('the environment overrides the defaults', () => {

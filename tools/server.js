@@ -1,17 +1,11 @@
 #!/usr/bin/env node
 // tools/server.js — serves the built pages over HTTP, the twelve-factor way:
-<<<<<<< HEAD
-//   III  config from the environment       VII  binds the port it is given
-//   VI   keeps nothing between requests    IX   starts fast, stops cleanly
-//   XI   logs are one line per event, on standard output
-=======
 //   III   config from the environment
 //   VII   binds the port it is given
 //   VI    keeps nothing between requests
 //   IX    starts fast, stops cleanly
 //   XI    logs are one line per event, on standard output
 
->>>>>>> 8911893 (Serve the site, config from the environment)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -26,30 +20,19 @@ function createServer(config) {
   return http.createServer((req, res) => {
     const started = Date.now();
     res.on('finish', () => log({
-<<<<<<< HEAD
-      method: req.method, path: req.url, status: res.statusCode,
-=======
       method: req.method,
       path: req.url,
       status: res.statusCode,
->>>>>>> 8911893 (Serve the site, config from the environment)
       ms: Date.now() - started,
     }));
 
     const { pathname } = new URL(req.url, 'http://localhost');
-<<<<<<< HEAD
-=======
 
->>>>>>> 8911893 (Serve the site, config from the environment)
     if (pathname === '/health') {
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(JSON.stringify({ status: 'ok', version, env: config.appEnv }));
       return;
     }
-<<<<<<< HEAD
-    if (pathname === '/') {
-      fs.readdir(config.siteDir, (err, names) => {
-=======
 
     if (pathname === '/') {
       fs.readdir(config.siteDir, (err, names) => {
@@ -58,17 +41,13 @@ function createServer(config) {
           res.end('not found\n');
           return;
         }
->>>>>>> 8911893 (Serve the site, config from the environment)
         const pages = (names || []).filter((n) => n.endsWith('.html'));
         const links = pages.map((p) => `<p><a href="/${p}">${p}</a></p>`);
         sendHtml(res, links.join('\n'));
       });
       return;
     }
-<<<<<<< HEAD
-=======
 
->>>>>>> 8911893 (Serve the site, config from the environment)
     // basename() keeps only the file name: "/../x" cannot leave siteDir.
     const name = path.basename(pathname);
     fs.readFile(path.join(config.siteDir, name), (err, body) => {
@@ -90,13 +69,9 @@ function sendHtml(res, body) {
 function start(config) {
   const server = createServer(config);
   server.listen(config.port, () => log({
-<<<<<<< HEAD
-    msg: 'listening', port: server.address().port, env: config.appEnv,
-=======
     msg: 'listening',
     port: server.address().port,
     env: config.appEnv,
->>>>>>> 8911893 (Serve the site, config from the environment)
     startup_ms: Math.round(process.uptime() * 1000),
   }));
   return server;

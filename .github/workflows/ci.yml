@@ -36,11 +36,6 @@ jobs:
           PORT=8080 APP_ENV=ci node tools/server.js &
           curl --fail --silent --retry 5 --retry-connrefused --retry-delay 1 \
             http://localhost:8080/health
-      - uses: actions/upload-artifact@v4
-        with:
-          name: coverage
-          path: coverage/lcov.info
-          if-no-files-found: error
 
   analyse:
     name: analyse
