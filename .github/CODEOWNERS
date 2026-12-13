@@ -1,3 +1,15 @@
+<<<<<<< HEAD
 /.github/ @HafsaAmjad230 @FatimaBashirDev
 /sonar-project.properties @HafsaAmjad230 @FatimaBashirDev
 /eslint.config.js @HafsaAmjad230 @FatimaBashirDev
+=======
+<<<<<<< HEAD
+/.github/ @FatimaBashirDev @HafsaAmjad230
+/sonar-project.properties @FatimaBashirDev @HafsaAmjad230
+/eslint.config.js @FatimaBashirDev @HafsaAmjad230
+=======
+/.github/ @HafsaAmjad230 @FatimaBashirDev
+/sonar-project.properties @HafsaAmjad230 @FatimaBashirDev
+/eslint.config.js @HafsaAmjad230 @FatimaBashirDev
+>>>>>>> 19b7fe1 (Add CODEOWNERS file)
+>>>>>>> twelve-factor
