@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 // tools/server.js — serves the built pages over HTTP, the twelve-factor way:
-//   III  config from the environment       VII  binds the port it is given
-//   VI   keeps nothing between requests    IX   starts fast, stops cleanly
-//   XI   logs are one line per event, on standard output
+//   III   config from the environment
+//   VII   binds the port it is given
+//   VI    keeps nothing between requests
+//   IX    starts fast, stops cleanly
+//   XI    logs are one line per event, on standard output
+
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -17,24 +20,34 @@ function createServer(config) {
   return http.createServer((req, res) => {
     const started = Date.now();
     res.on('finish', () => log({
-      method: req.method, path: req.url, status: res.statusCode,
+      method: req.method,
+      path: req.url,
+      status: res.statusCode,
       ms: Date.now() - started,
     }));
 
     const { pathname } = new URL(req.url, 'http://localhost');
+
     if (pathname === '/health') {
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(JSON.stringify({ status: 'ok', version, env: config.appEnv }));
       return;
     }
+
     if (pathname === '/') {
       fs.readdir(config.siteDir, (err, names) => {
+        if (err) {
+          res.writeHead(404, { 'content-type': 'text/plain' });
+          res.end('not found\n');
+          return;
+        }
         const pages = (names || []).filter((n) => n.endsWith('.html'));
         const links = pages.map((p) => `<p><a href="/${p}">${p}</a></p>`);
         sendHtml(res, links.join('\n'));
       });
       return;
     }
+
     // basename() keeps only the file name: "/../x" cannot leave siteDir.
     const name = path.basename(pathname);
     fs.readFile(path.join(config.siteDir, name), (err, body) => {
@@ -56,7 +69,9 @@ function sendHtml(res, body) {
 function start(config) {
   const server = createServer(config);
   server.listen(config.port, () => log({
-    msg: 'listening', port: server.address().port, env: config.appEnv,
+    msg: 'listening',
+    port: server.address().port,
+    env: config.appEnv,
     startup_ms: Math.round(process.uptime() * 1000),
   }));
   return server;
